@@ -57,6 +57,5 @@
   "funding": {
     "type": "individual",
     "url": "https://etherpad.org/"
-  },
-  "packageManager": "pnpm@10.33.0"
+  }
 }
