@@ -17,7 +17,6 @@ type Settings = JTDDataType<typeof schema>;
 type QueryReturn = {meta: unknown[]};
 type Results = [string][] & {meta: unknown[]};
 const isResults = (rows: QueryReturn): rows is Results => {
-  /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access -- Pool.query's return value is not well typed, so we have to silence ESLint. :( */
   const meta = rows?.meta;
   if (!Array.isArray(rows)) return false;
   if (!Array.isArray(meta) || meta.length === 0) return false;
@@ -30,7 +29,6 @@ const isResults = (rows: QueryReturn): rows is Results => {
   const [row] = rows;
   if (!Array.isArray(row) || row.length === 0) return false;
   return typeof row[0] === 'string';
-  /* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access */
 };
 
 export class Handler {
@@ -49,7 +47,6 @@ export class Handler {
   }
 
   async handle(ctx: Context): Promise<void> {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- Pool.query's return value is not well typed.
     const rows: QueryReturn = await this.#pool.query({
       namedPlaceholders: true,
       rowsAsArray: true,
